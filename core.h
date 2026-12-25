@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/effect.hpp>
-#include <opxy/telemetry.hpp>
+#include <opxy/effect/Effect.hpp>
+#include <opxy/ui/AudioSnapshot.hpp>
 
 namespace vibe {
 // The scratch buffer belongs to the send slot, not the effect. Positions count

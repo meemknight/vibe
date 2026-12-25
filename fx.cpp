@@ -4,7 +4,7 @@
 // Reference revision: 8969fb9b7b9835101e89699ff32079e6741d753d.
 // Its Digitone shell, global state, clock, and memory map are replaced here.
 #include "core.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace vibe {
 namespace {
