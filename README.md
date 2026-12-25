@@ -50,14 +50,24 @@ and hidden settings. Hardware sound and the UI still need a full device QA pass.
 
 ## Hardware CPU measurement
 
-On the OP-XY, the SDK's isolated effect-callback benchmark measured **3.580%**
-of the audio block budget at Vibe's default settings. The SDK recommends 3.5%
-or less. This is one synthetic run, not a worst-case setting or a measurement
-of total project load. It measured Vibe commit
-`d7919af4e0b167c772182aa1e49b70b1c717ef13` with SDK staging commit
-`2ca22e7aefaef919827f646faa7d67a801eef5d5` and firmware SHA-256
-`125cc759012d6ec9fff5c1f486ed62de0b34b8cb5b19e3c9e77b5ee696645e45`.
-The measurement applies to that source revision, not later changes.
+[Vibe v1.2.0](https://github.com/meemknight/vibe/commit/ed060925fb83335418df55a6885f473b15d9ab6c)
+uses Open-XY SDK 2. Three OP-XY hardware captures measured the effect callback
+at its default settings with `opxy-effect-callback-v2`.
+
+| Capture | Mean block budget | Worst observed block |
+| --- | ---: | ---: |
+| 1 | 4.868% | 6.264% |
+| 2 | 4.883% | 6.410% |
+| 3 | 4.920% | 6.815% |
+| **Median mean and maximum peak** | **4.883%** | **6.815%** |
+
+Both figures exceed the SDK recommendation of 3.5% of the 580,352-cycle
+audio block budget. The benchmark excludes graphics and other project
+processing. Other parameter settings and live projects may cost more.
+
+SDK revision `a77247ab0a5bfff934ecf32e180072799e126f76`
+
+Firmware SHA-256 `a1a1b1efdb6fd939e29f4e2f0baa350ae036b75cba28f3c8fd82ecbc9075f83f`
 
 ## Checks and build
 
@@ -66,7 +76,7 @@ With the SDK beside Vibe:
     python ../open-xy/sdk.py test --machine . --no-cpu
 
 On Windows, pass `--host-cxx "C:/Program Files/LLVM/bin/clang++.exe"`
-if a C++ compiler is not on PATH. Device CPU measurement remains necessary.
+if a C++ compiler is not on PATH. Repeat hardware profiling after changing the effect.
 
 For a module-only build, use a fresh output directory. On the SDK revision
 used for development, an effect-only compile hits an unused helper in the
